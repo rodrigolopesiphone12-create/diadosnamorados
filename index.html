@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Restrito: Protocolo 💜</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #0d0d0d;
+            color: #00ff00;
+            font-family: 'Consolas', 'Monaco', monospace;
+            overflow: hidden;
+            user-select: none;
+            /* Impede selecionar texto */
+        }
+
+        .terminal-card {
+            background-color: #1a1a1a;
+            border: 2px solid #00ff00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        .status-box {
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            margin: 20px 0;
+            padding: 10px;
+            font-size: 0.85em;
+            background: rgba(0, 255, 0, 0.05);
+            text-align: left;
+        }
+
+        .countdown-timer {
+            color: #fff;
+            font-weight: bold;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            }
+
+            100% {
+                box-shadow: 0 0 40px rgba(0, 255, 0, 0.8);
+            }
+        }
+
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        input[type="password"] {
+            background-color: #0d0d0d;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 10px 15px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            width: 70%;
+            outline: none;
+        }
+
+        button {
+            background-color: #00ff00;
+            color: #1a1a1a;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        #mensagemErro {
+            color: #ff0000;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;">
+    <div class="terminal-card">
+        <h1 class="glitch">SISTEMA BLOQUEADO 💜</h1>
+        <div class="status-box">
+            > STATUS: AGUARDANDO VALIDAÇÃO...<br>
+            > PROTOCOLO: DIA_NAMORADOS_V2.0<br>
+            > TEMPO RESTANTE: <span id="hackingTimer" class="countdown-timer">--:--:--</span>
+        </div>
+        <div class="input-group">
+            <input type="password" id="passwordInput" placeholder="Palavra-passe..." autocomplete="off">
+            <br>
+            <button onclick="verificarSenha()">EXECUTAR LOGIN</button>
+        </div>
+        <p id="mensagemErro"></p>
+    </div>
+
+    <script>
+        // Bloqueia F12 e comandos de inspeção
+        document.onkeydown = function (e) {
+            if (event.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0) || e.keyCode == 'C'.charCodeAt(0))) || (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) {
+                return false;
+            }
+        }
+
+        const SENHA_SECRETA = "testeimpossivelkkkk911esquece";
+
+        function atualizarTimer() {
+            const agora = new Date();
+            const diaDosNamorados = new Date(2026, 1, 14, 0, 0, 0);
+            const diff = diaDosNamorados - agora;
+            if (diff > 0) {
+                const horas = Math.floor(diff / (1000 * 60 * 60));
+                const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById("hackingTimer").innerText =
+                    `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+            } else { document.getElementById("hackingTimer").innerText = "SISTEMA LIBERTADO!"; }
+        }
+        setInterval(atualizarTimer, 1000);
+        atualizarTimer();
+
+        function verificarSenha() {
+            const input = document.getElementById("passwordInput").value.toLowerCase().trim();
+            const erroMsg = document.getElementById("mensagemErro");
+
+            if (input === SENHA_SECRETA) {
+                // Nome do ficheiro ofuscado para ninguém adivinhar o link
+                const target = "sys_auth_df82.html";
+                window.location.href = target;
+            } else {
+                erroMsg.innerText = "[!] ERRO: CREDENCIAIS INCORRETAS.";
+                document.getElementById("passwordInput").value = "";
+            }
+        }
+    </script>
+</body>
+
+</html>
